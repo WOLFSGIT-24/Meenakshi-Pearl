@@ -25,3 +25,10 @@ export async function submitLead(fields: { name: string; phoneNumber: string; em
   });
   if (!res.ok) throw new Error(`Webhook responded ${res.status}`);
 }
+
+// Full page load (not client routing) so GTM/Ads page-view triggers on /thank-you fire.
+// The flag lets the thank-you page count the lead only after a real submit, not a direct visit or refresh.
+export function goToThankYou() {
+  sessionStorage.setItem('leadSubmitted', '1');
+  window.location.assign('/thank-you');
+}

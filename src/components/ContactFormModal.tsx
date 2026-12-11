@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { X } from 'lucide-react';
-import { submitLead, NAME_PATTERN, PHONE_PATTERN, EMAIL_PATTERN } from '@/lib/submitLead';
+import { submitLead, goToThankYou, NAME_PATTERN, PHONE_PATTERN, EMAIL_PATTERN } from '@/lib/submitLead';
 
 interface ContactFormModalProps {
   isOpen: boolean;
@@ -63,14 +63,7 @@ export default function ContactFormModal({ isOpen, onClose }: ContactFormModalPr
         email: formData.email,
       });
 
-      setSubmitSuccess(true);
-      setFormData({ name: '', phoneNumber: '', email: '' });
-
-      // Close modal after 2 seconds
-      setTimeout(() => {
-        onClose();
-        setSubmitSuccess(false);
-      }, 2000);
+      goToThankYou();
     } catch (error) {
       console.error('Failed to submit form:', error);
       setSubmitError('Could not send your details. Please check them and try again.');

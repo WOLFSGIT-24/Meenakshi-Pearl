@@ -7,6 +7,7 @@ export function getStaticPaths() {
   return [
     { params: { slug: undefined } },
     { params: { slug: 'privacy-policy' } },
+    { params: { slug: 'thank-you' } },
     { params: { slug: '404' } },
   ];
 }
@@ -20,12 +21,30 @@ const ogImage = "https://static.wixstatic.com/media/cef78c_c6d8a435aea5404b8ab01
 <!doctype html>
 <html lang="en" class="w-full h-full scroll-smooth">
   <head>
+    <!-- Google Tag Manager -->
+    <script is:inline>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-PKQG42X9');</script>
+    <!-- End Google Tag Manager -->
+
+    <!-- Google tag (gtag.js): Google Ads + GA4 -->
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=AW-17845042650"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'AW-17845042650');
+      gtag('config', 'G-CCBS0FYC1M');
+    </script>
+
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="keywords" content="Meenakshi Pearl, luxury plots Bangalore, villa plots East Bangalore, plotted development, real estate Bangalore, MPA approved plots, investment plots" />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={Astro.params.slug === 'thank-you' ? "noindex, nofollow" : "index, follow"} />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
@@ -44,6 +63,10 @@ const ogImage = "https://static.wixstatic.com/media/cef78c_c6d8a435aea5404b8ab01
     <Head />
   </head>
   <body class="w-full h-full bg-old-lace text-soft-charcoal antialiased">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PKQG42X9"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
     <div id="root" class="w-full h-full">
       <AppRouter client:only="react" />
     </div>

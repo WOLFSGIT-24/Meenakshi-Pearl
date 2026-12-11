@@ -2,7 +2,7 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { motion, useScroll, useTransform, useInView, AnimatePresence } from 'framer-motion';
 import { BaseCrudService } from '@/integrations';
-import { submitLead, NAME_PATTERN, PHONE_PATTERN, EMAIL_PATTERN } from '@/lib/submitLead';
+import { submitLead, goToThankYou, NAME_PATTERN, PHONE_PATTERN, EMAIL_PATTERN } from '@/lib/submitLead';
 import {
   GatedLivingBenefits,
   InfrastructureDetails,
@@ -1250,13 +1250,7 @@ const FinalCTASection = ({ onOpenContactForm }: { onOpenContactForm: () => void 
         email: formData.email,
       });
 
-      setSubmitSuccess(true);
-      setFormData({ name: '', phoneNumber: '', email: '', message: '' });
-
-      // Reset success message after 3 seconds
-      setTimeout(() => {
-        setSubmitSuccess(false);
-      }, 3000);
+      goToThankYou();
     } catch (error) {
       console.error('Failed to submit form:', error);
       setSubmitError('Could not send your details. Please check them and try again.');
