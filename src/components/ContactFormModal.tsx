@@ -67,7 +67,7 @@ export default function ContactFormModal({ isOpen, onClose }: ContactFormModalPr
     } catch (error) {
       console.error('Failed to submit form:', error);
       setSubmitError('Could not send your details. Please check them and try again.');
-    } finally {
+      // Re-enable only on failure: on success the button stays disabled while /thank-you loads, so it can't be sent twice.
       setIsSubmitting(false);
     }
   };
